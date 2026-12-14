@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Folkes Team | Toronto & GTA Real Estate</title>
-    <meta name="description" content="Tré & The Folkes Team helps buyers, sellers, investors & renters navigate Toronto and GTA real estate with expert advice and market knowledge.">
+    <title>Tré Folkes | The Folkes Team | Toronto & GTA Real Estate</title>
+    <meta name="description" content="Tré Folkes & The Folkes Team helps buyers, sellers, investors & renters navigate Toronto and GTA real estate. Trust the process & love your journey.">
     
-    <!-- Google Fonts for Editorial Serif & Clean Sans -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
@@ -37,7 +37,7 @@
             background-color: var(--cream-bg);
         }
 
-        h1, h2, .serif {
+        h1, h2, h3.serif, .serif {
             font-family: 'Playfair Display', Georgia, serif;
         }
 
@@ -46,11 +46,11 @@
             position: relative;
             background: linear-gradient(
                 90deg,
-                rgba(21, 43, 34, 0.94) 0%,
-                rgba(21, 43, 34, 0.78) 48%,
-                rgba(21, 43, 34, 0.25) 100%
+                rgba(21, 43, 34, 0.93) 0%,
+                rgba(21, 43, 34, 0.74) 48%,
+                rgba(21, 43, 34, 0.22) 100%
             ),
-            url("hero-toronto.jpg") center 35%/cover no-repeat;
+            url("hero-toronto.jpg") center center/cover no-repeat;
             color: var(--white);
             min-height: 640px;
             display: flex;
@@ -114,7 +114,7 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 28px;
+            gap: 24px;
             list-style: none;
         }
 
@@ -125,6 +125,7 @@
             font-weight: 500;
             opacity: 0.92;
             transition: opacity 0.2s;
+            cursor: pointer;
         }
 
         .nav-links a:hover {
@@ -180,7 +181,7 @@
             font-size: 18px;
             line-height: 1.55;
             color: #eef2ef;
-            max-width: 480px;
+            max-width: 500px;
             margin-bottom: 32px;
         }
 
@@ -201,6 +202,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            cursor: pointer;
             transition: transform 0.15s, background 0.2s;
         }
 
@@ -245,7 +247,7 @@
 
         .portrait-card img {
             width: 100%;
-            height: 360px;
+            height: 375px;
             object-fit: cover;
             object-position: top center;
             border-radius: 10px;
@@ -266,14 +268,24 @@
             font-size: clamp(30px, 3.2vw, 42px);
             line-height: 1.15;
             color: var(--forest-dark);
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .about-center p {
-            font-size: 16px;
+            font-size: 15.5px;
             line-height: 1.65;
             color: var(--text-muted);
-            margin-bottom: 26px;
+            margin-bottom: 16px;
+        }
+
+        .platinum-callout {
+            background: var(--cream-card);
+            border-left: 3px solid var(--forest-dark);
+            padding: 12px 16px;
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+            border-radius: 0 6px 6px 0;
         }
 
         .btn-forest {
@@ -504,21 +516,30 @@
             background: var(--white);
         }
 
-        /* ================= SERVICES & CREDENTIALS SECTION ================= */
-        .details-section {
+        /* ================= INTERACTIVE CLIENT GUIDES (TABS) ================= */
+        .guides-section {
             max-width: 1360px;
             margin: 0 auto;
-            padding: 72px 6%;
+            padding: 72px 6% 48px;
         }
 
         .section-header {
             text-align: center;
-            max-width: 760px;
-            margin: 0 auto 48px;
+            max-width: 780px;
+            margin: 0 auto 36px;
+        }
+
+        .section-header .eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 10px;
         }
 
         .section-header h2 {
-            font-size: 36px;
+            font-size: clamp(32px, 3.5vw, 42px);
             color: var(--forest-dark);
             margin-bottom: 14px;
         }
@@ -529,36 +550,251 @@
             color: var(--text-muted);
         }
 
-        .services-cards {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            margin-bottom: 48px;
+        .tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 36px;
         }
 
-        .service-box {
+        .tab-btn {
+            background: var(--cream-card);
+            border: 1px solid var(--border-tan);
+            color: var(--forest-dark);
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--forest-dark);
+            background: var(--white);
+        }
+
+        .tab-btn.active {
+            background: var(--forest-dark);
+            color: var(--white);
+            border-color: var(--forest-dark);
+            box-shadow: 0 6px 16px rgba(21, 43, 34, 0.16);
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .guide-banner {
+            background: var(--forest-dark);
+            color: var(--white);
+            border-radius: 12px;
+            padding: 36px;
+            margin-bottom: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .guide-banner h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .guide-banner p {
+            color: #d8e2dc;
+            max-width: 720px;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .guide-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .guide-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .guide-card {
             background: var(--cream-card);
             border: 1px solid var(--border-tan);
             border-radius: 10px;
-            padding: 28px 24px;
+            padding: 28px;
         }
 
-        .service-box h3 {
+        .step-badge {
+            display: inline-block;
+            background: var(--forest-dark);
+            color: var(--white);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .guide-card h4 {
             font-family: 'Playfair Display', serif;
             font-size: 22px;
             color: var(--forest-dark);
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
-        .service-box p {
-            font-size: 14px;
+        .guide-card p, .guide-card li {
+            font-size: 14.5px;
             line-height: 1.6;
             color: var(--text-muted);
         }
 
+        .guide-card ul, .guide-card ol {
+            padding-left: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .guide-card strong {
+            color: var(--text-dark);
+        }
+
+        .formula-pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .market-pill {
+            background: #ede8df;
+            border: 1px solid var(--border-tan);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--forest-dark);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 14px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .comparison-table th {
+            background: var(--forest-dark);
+            color: var(--white);
+            text-align: left;
+            padding: 12px 14px;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-tan);
+            color: var(--text-muted);
+            vertical-align: top;
+        }
+
+        .comparison-table tr:nth-child(even) td {
+            background: #f4f1ea;
+        }
+
+        .guarantee-box {
+            background: #eef3f0;
+            border: 1px solid #bfd1c7;
+            border-radius: 10px;
+            padding: 24px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .guarantee-box h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--forest-dark);
+            margin-bottom: 6px;
+        }
+
+        .guarantee-box p {
+            font-size: 14.5px;
+            color: var(--text-dark);
+            max-width: 780px;
+            line-height: 1.55;
+        }
+
+        .package-card {
+            background: var(--cream-card);
+            border: 2px solid var(--border-tan);
+            border-radius: 10px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .package-card.featured {
+            border-color: var(--forest-dark);
+            background: var(--white);
+        }
+
+        .package-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--forest-dark);
+            margin: 14px 0 4px;
+        }
+
+        .package-sub {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        /* ================= CREDENTIALS & CONTACT ================= */
         .awards-strip {
+            max-width: 1360px;
+            margin: 0 auto 64px;
+            padding: 0 6%;
+        }
+
+        .awards-inner {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 24px;
             background: var(--cream-card);
             border: 1px solid var(--border-tan);
@@ -578,7 +814,6 @@
             color: var(--text-muted);
         }
 
-        /* ================= CONTACT & FOOTER ================= */
         .contact-section {
             background: #ede8df;
             border-top: 1px solid var(--border-tan);
@@ -837,7 +1072,10 @@
                 padding-top: 28px;
                 text-align: left;
             }
-            .tools-grid {
+            .tools-grid, .guide-grid-3, .awards-inner {
+                grid-template-columns: 1fr;
+            }
+            .guide-grid-2 {
                 grid-template-columns: 1fr;
             }
             .reviews-inner {
@@ -851,16 +1089,13 @@
                 padding-right: 0;
                 padding-bottom: 20px;
             }
-            .services-cards {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .contact-grid, .awards-strip {
+            .contact-grid {
                 grid-template-columns: 1fr;
             }
         }
 
         @media (max-width: 600px) {
-            .services-cards, .form-row, .calc-row-2 {
+            .form-row, .calc-row-2 {
                 grid-template-columns: 1fr;
             }
         }
@@ -878,10 +1113,11 @@
             </a>
 
             <ul class="nav-links">
-                <li><a href="#services">Buy</a></li>
-                <li><a href="#services">Sell</a></li>
-                <li><a href="#services">Invest</a></li>
-                <li><a href="#about">Our Team</a></li>
+                <li><a onclick="goToGuide('buy')">Buy</a></li>
+                <li><a onclick="goToGuide('sell')">Sell</a></li>
+                <li><a onclick="goToGuide('invest')">Invest</a></li>
+                <li><a onclick="goToGuide('lease')">Lease</a></li>
+                <li><a href="#about">About Tré</a></li>
                 <li><a href="#reviews">Reviews</a></li>
                 <li><a href="#tools">Tools</a></li>
                 <li><a href="#contact">Contact</a></li>
@@ -894,31 +1130,34 @@
         </nav>
 
         <div class="hero-content">
-            <div class="hero-eyebrow">Toronto &amp; GTA</div>
+            <div class="hero-eyebrow">Toronto &amp; GTA • Trust the Process &amp; Love Your Journey</div>
             <h1>Real Estate.<br>Built on<br>Relationships.</h1>
-            <p class="hero-sub">Local knowledge. Personal service.<br>A better real estate experience.</p>
+            <p class="hero-sub">Local knowledge. Personal service.<br>A better real estate experience with Tré Folkes.</p>
             <div class="hero-btns">
-                <a href="#contact" class="btn-cream">Buy a Home &rarr;</a>
-                <a href="#contact" class="btn-cream">Sell Your Home &rarr;</a>
+                <a onclick="goToGuide('buy')" class="btn-cream">Buying Guide &rarr;</a>
+                <a onclick="goToGuide('sell')" class="btn-cream">Selling Guide &rarr;</a>
                 <a href="#contact" class="btn-outline">Get in Touch</a>
             </div>
         </div>
     </header>
 
-    <!-- ================= PARTNER BIO & CALCULATOR TOOLS ================= -->
+    <!-- ================= ABOUT TRÉ & CALCULATOR TOOLS ================= -->
     <main class="main-container" id="about">
         <div class="about-grid">
             <div class="portrait-card">
-                <img src="tre-portrait.jpg" alt="Tré Folkes - Toronto & GTA Realtor">
+                <img src="tre-portrait.jpg" alt="Tré Folkes - Toronto & GTA Sales Representative">
             </div>
 
             <div class="about-center">
-                <div class="eyebrow">Your Toronto Real Estate Partner</div>
+                <div class="eyebrow">Tré Folkes • Sales Representative</div>
                 <h2>Experience. Expertise. Results.</h2>
                 <p>
-                    With a deep understanding of the Toronto and GTA market, and a commitment to your goals, The Folkes Team delivers a seamless and rewarding real estate experience. Relationships are more important than transactions.
+                    Full-time, full-service representation outperforming the average TRREB agent. Having completed <strong>230+ transactions in 8 years</strong>, Tré combines an analytical business mindset with transparent, client-first guidance across Toronto and the GTA.
                 </p>
-                <a href="#credentials" class="btn-forest">Learn More About Us &rarr;</a>
+                <div class="platinum-callout">
+                    <strong>The Platinum Rule:</strong> Treating others as they wish to be treated. We believe relationships are always more important than any transaction.
+                </div>
+                <a onclick="goToGuide('buy')" class="btn-forest">Explore Client Guides &rarr;</a>
             </div>
 
             <div class="pillars-list">
@@ -928,7 +1167,7 @@
                     </svg>
                     <div>
                         <h3>Buy &amp; Sell</h3>
-                        <p>Expert guidance at every step.</p>
+                        <p>Full-service strategy &amp; 100% cancellation guarantee.</p>
                     </div>
                 </div>
 
@@ -937,8 +1176,8 @@
                         <path d="M4 20h16M6 20v-6m4 6v-9m4 9V8m4 12V5M5 12l5-4 4 2 5-5"/>
                     </svg>
                     <div>
-                        <h3>Invest</h3>
-                        <p>Build wealth through real estate.</p>
+                        <h3>Invest &amp; Build</h3>
+                        <p>Data-driven micro-market insights &amp; property building.</p>
                     </div>
                 </div>
 
@@ -948,8 +1187,8 @@
                         <path d="M4 13l4-4 3 3"/>
                     </svg>
                     <div>
-                        <h3>Our Approach</h3>
-                        <p>Personal. Professional. Results driven.</p>
+                        <h3>Lease &amp; Home Care</h3>
+                        <p>End-to-end leasing, MoveSnap concierge &amp; ongoing care.</p>
                     </div>
                 </div>
             </div>
@@ -997,7 +1236,7 @@
                     </svg>
                     <div>
                         <h4>Land Transfer Tax</h4>
-                        <span>Calculate your land transfer tax.</span>
+                        <span>Calculate Ontario &amp; Toronto LTT.</span>
                     </div>
                 </div>
                 <span class="tool-arrow">&rarr;</span>
@@ -1042,399 +1281,301 @@
         </div>
     </section>
 
-    <!-- ================= SERVICES & RECOGNITION ================= -->
-    <section class="details-section" id="services">
+    <!-- ================= INTERACTIVE CLIENT GUIDES SECTION ================= -->
+    <section class="guides-section" id="guides">
         <div class="section-header">
-            <h2>Full-Service Toronto &amp; GTA Real Estate</h2>
+            <div class="eyebrow">Interactive Client Playbooks</div>
+            <h2>Your Step-by-Step Real Estate Guides</h2>
             <p>
-                We believe that informed clients make confident decisions. We break down the latest GTA and neighbourhood micro-market data every day across <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" style="color: var(--forest-dark); font-weight: 600;">Instagram (@folkesforfolks)</a> and YouTube so you always know where the market stands.
+                Informed clients make confident decisions. Click through our complete Buying, Selling, Investing, and Leasing guides below to see how Tré prepares and protects you at every stage.
             </p>
         </div>
 
-        <div class="services-cards">
-            <div class="service-box">
-                <h3>Buying</h3>
-                <p>Strategic guidance, neighbourhood insights, and strong negotiation for first-time buyers, upsizers, and families.</p>
+        <!-- Tab Buttons -->
+        <div class="tab-bar" role="tablist">
+            <button class="tab-btn active" id="tab-btn-buy" onclick="switchTab('buy')">Buying With Us</button>
+            <button class="tab-btn" id="tab-btn-sell" onclick="switchTab('sell')">Selling With Us</button>
+            <button class="tab-btn" id="tab-btn-invest" onclick="switchTab('invest')">Investing &amp; Market Data</button>
+            <button class="tab-btn" id="tab-btn-lease" onclick="switchTab('lease')">Leasing &amp; Home Care</button>
+        </div>
+
+        <!-- ==================== TAB 1: BUYING GUIDE ==================== -->
+        <div class="tab-panel active" id="panel-buy">
+            <div class="guide-banner">
+                <div>
+                    <h3>Buying With The Folkes Team</h3>
+                    <p>Pride in home ownership is one of life's greatest accomplishments. Our 5-step process brings clarity, market data, and peace of mind from pre-approval to closing day.</p>
+                </div>
+                <a href="#contact" class="btn-cream">Book a Buyer Consultation &rarr;</a>
             </div>
-            <div class="service-box">
-                <h3>Selling</h3>
-                <p>Elevated preparation, high-impact digital marketing, and pricing strategy to maximize your property's value.</p>
+
+            <!-- Step 1 & Step 2 -->
+            <div class="guide-grid-2">
+                <div class="guide-card">
+                    <span class="step-badge">Step 01 • Become an Educated Buyer</span>
+                    <h4>Understanding Your Micro-Market</h4>
+                    <p>Before making an offer, we track <strong>Months of Inventory</strong> (Active Listings &divide; Recent Sales) in your exact target neighbourhood so you know how aggressively to bid:</p>
+                    <div class="formula-pill-row">
+                        <span class="market-pill">1–3 Months: Seller's Market</span>
+                        <span class="market-pill">4–6 Months: Balanced Market</span>
+                        <span class="market-pill">6+ Months: Buyer's Market</span>
+                    </div>
+                    <p style="margin-top: 14px;">We also analyze <strong>Days on Market (DOM)</strong> and <strong>List Price vs. Sale Price</strong> ratios on every property you shortlist.</p>
+                </div>
+
+                <div class="guide-card">
+                    <span class="step-badge">Step 02 • Financing Readiness</span>
+                    <h4>5 Steps to Mortgage Pre-Approval</h4>
+                    <ol>
+                        <li><strong>Talk With a Mortgage Advisor:</strong> Compare independent mortgage brokers and banks for the best terms.</li>
+                        <li><strong>Submit Your Application:</strong> Determine the exact mortgage amount you can comfortably carry.</li>
+                        <li><strong>Gather Key Documents:</strong> Income verification, down payment proof, and credit checks.</li>
+                        <li><strong>Verification of Details:</strong> Stress-test your budget so you never feel house-poor.</li>
+                        <li><strong>Obtain Your Pre-Approval Letter:</strong> Locks in rate guarantees and gives you negotiating power in multiple-offer situations.</li>
+                    </ol>
+                </div>
             </div>
-            <div class="service-box">
-                <h3>Leasing</h3>
-                <p>Helping landlords screen qualified tenants and guiding renters through Toronto's condo and freehold rental markets.</p>
+
+            <!-- Step 3: Types of Offers Comparison Table -->
+            <div class="guide-card" style="margin-bottom: 24px;">
+                <span class="step-badge">Step 03 • Making an Educated Offer</span>
+                <h4>Offers Anytime vs. Offer Review Date</h4>
+                <p>Once we complete a Comprehensive Market Analysis (CMA) of active, sold, and expired comparables, we tailor our offer strategy to the seller's listing format:</p>
+                <div class="table-wrap">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Offers Anytime</th>
+                                <th>Offer Review Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Pricing Strategy</strong></td>
+                                <td>Asking price is usually expected.</td>
+                                <td>Often listed below market value to generate competition.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Conditions</strong></td>
+                                <td>Typically includes Financing or Home Inspection conditions.</td>
+                                <td>Usually expects a <strong>FIRM offer</strong> (status certificate &amp; pre-approval reviewed beforehand).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Deposit Timing</strong></td>
+                                <td>Certified cheque or bank draft due within <strong>24 hours</strong> of acceptance.</td>
+                                <td>Certified cheque or bank draft should be <strong>ready on offer date</strong>.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Market Environment</strong></td>
+                                <td>Standard / balanced inventory.</td>
+                                <td>Common when inventory is under 2 months.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-            <div class="service-box">
-                <h3>Investing</h3>
-                <p>Data-driven cash flow analysis, pre-construction evaluations, and long-term wealth building across the GTA.</p>
+
+            <!-- Step 4 & Step 5 -->
+            <div class="guide-grid-2">
+                <div class="guide-card">
+                    <span class="step-badge">Step 04 • Due Diligence</span>
+                    <h4>Home Inspections &amp; Status Certificates</h4>
+                    <ul>
+                        <li><strong>Freehold Home Inspection (~3 hours):</strong> A qualified inspector reviews roofing, foundation, plumbing, electrical, insulation, windows, and HVAC systems with a full written report.</li>
+                        <li><strong>Condo Status Certificate Review:</strong> Legal &amp; financial audit of the condo corporation's reserve fund, financial statements, owner payment standing, and any pending liens or special assessments.</li>
+                    </ul>
+                </div>
+
+                <div class="guide-card">
+                    <span class="step-badge">Step 05 • Closing &amp; MoveSnap Concierge</span>
+                    <h4>What Happens Leading Up to Closing Day</h4>
+                    <ul>
+                        <li><strong>1–2 Weeks Before Closing:</strong> Meet your real estate lawyer to sign closing documents and deliver your remaining down payment, Land Transfer Tax, and legal fees.</li>
+                        <li><strong>Closing Day (Keys by 2:00–6:00 PM):</strong> Once title transfers, pick up your keys and inspect all appliances before midnight.</li>
+                        <li><strong>Complimentary MoveSnap Service:</strong> Our moving concierge helps update government addresses, transfer utilities/internet, and book trusted movers.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- First-Time Homebuyer Programs & Closing Costs -->
+            <div class="guide-grid-2">
+                <div class="guide-card">
+                    <span class="step-badge">First-Time Homebuyers (FTHB)</span>
+                    <h4>Canadian &amp; Ontario Buyer Incentives</h4>
+                    <ul>
+                        <li><strong>First Home Savings Account (FHSA):</strong> Save up to $8,000/year tax-free toward your first home.</li>
+                        <li><strong>Ontario Land Transfer Tax Rebate:</strong> Up to $4,000 back on provincial LTT.</li>
+                        <li><strong>Toronto Municipal LTT Rebate:</strong> Up to $4,475 additional rebate when buying in the City of Toronto (416).</li>
+                    </ul>
+                </div>
+
+                <div class="guide-card">
+                    <span class="step-badge">Budgeting Checklist</span>
+                    <h4>Typical Closing Costs to Plan For</h4>
+                    <ul>
+                        <li><strong>Deposit:</strong> Typically 5% of the purchase price (due within 24 hours of acceptance).</li>
+                        <li><strong>Home Inspection or Status Review:</strong> ~$300–$550 for inspections; ~$250–$350 for condo status legal review.</li>
+                        <li><strong>Legal Fees &amp; Title Insurance:</strong> Paid to your real estate lawyer 1–2 weeks prior to closing.</li>
+                        <li><strong>Land Transfer Tax:</strong> Provincial LTT + Toronto Municipal LTT (use our calculator above to estimate).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 100% Cancellation Guarantee -->
+            <div class="guarantee-box">
+                <div>
+                    <h4>Our 100% Buyer Cancellation Guarantee</h4>
+                    <p>We are so confident you will love working together that every Buyer Representation Agreement with Tré includes a <strong>100% cancellation clause at any time</strong>. No pressure, ever.</p>
+                </div>
+                <a href="#contact" class="btn-forest">Start Your Home Search &rarr;</a>
             </div>
         </div>
 
-        <div class="awards-strip" id="credentials">
-            <div class="award-item">
-                <h4>Coldwell Banker Top 30 Under 30</h4>
-                <p>Recognized internationally across the global Coldwell Banker network for outstanding real estate performance and client advocacy.</p>
-            </div>
-            <div class="award-item">
-                <h4>Ultimate Service Award Recipient</h4>
-                <p>An honour reflecting our daily commitment to communication, transparency, and verified client satisfaction across all 116+ five-star reviews.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= CONTACT SECTION ================= -->
-    <section class="contact-section" id="contact">
-        <div class="contact-grid">
-            <div class="contact-info">
-                <h2>Let's Connect</h2>
-                <p>Whether you're planning a move this season or simply want an honest look at your home's value or mortgage numbers, reach out anytime.</p>
-                <div class="contact-direct">
-                    <div><strong>Phone:</strong> <a href="tel:4166251695">416-625-1695</a></div>
-                    <div><strong>Email:</strong> <a href="mailto:trefolkes@hotmail.com">trefolkes@hotmail.com</a></div>
-                    <div><strong>Service Area:</strong> Toronto &amp; Greater Toronto Area</div>
-                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                        </svg>
-                        Follow @folkesforfolks on Instagram
-                    </a>
+        <!-- ==================== TAB 2: SELLING GUIDE ==================== -->
+        <div class="tab-panel" id="panel-sell">
+            <div class="guide-banner">
+                <div>
+                    <h3>Selling With The Folkes Team</h3>
+                    <p>Full-time, full-service representation outperforming the average TRREB agent—with 230+ transactions completed in 8 years using strategic pricing, elevated staging, and targeted digital marketing.</p>
                 </div>
+                <a href="#contact" class="btn-cream">Request a Free Home Evaluation &rarr;</a>
             </div>
 
-            <form class="contact-form" action="mailto:trefolkes@hotmail.com" method="post" enctype="text/plain">
-                <div class="form-row">
-                    <input type="text" name="Name" placeholder="Your Name" required>
-                    <input type="email" name="Email" placeholder="Your Email" required>
+            <!-- Pricing & Pre-Listing Prep -->
+            <div class="guide-grid-2">
+                <div class="guide-card">
+                    <span class="step-badge">Pricing Strategy</span>
+                    <h4>Pricing Is Everything: The Value Pyramid</h4>
+                    <p>Buyer activity peaks during the <strong>first 1 to 2 weeks</strong> on the market. Overpricing causes listings to sit stale while serious buyers move on:</p>
+                    <ul>
+                        <li><strong>15% Above Market Value:</strong> Reaches only ~10% of potential buyers.</li>
+                        <li><strong>10% Above Market Value:</strong> Reaches ~30% of buyers.</li>
+                        <li><strong>At Market Value:</strong> Attracts <strong>60%+ of active buyers</strong> right away, driving urgency and stronger offers.</li>
+                    </ul>
                 </div>
-                <div class="form-row">
-                    <input type="tel" name="Phone" placeholder="Phone Number">
-                    <select name="Goal">
-                        <option value="Buying">I'm looking to Buy</option>
-                        <option value="Selling">I'm looking to Sell</option>
-                        <option value="Leasing">I'm looking to Lease</option>
-                        <option value="Investing">Real Estate Investing</option>
-                    </select>
-                </div>
-                <textarea name="Message" rows="4" placeholder="Tell us a bit about your timeline or neighbourhood..."></textarea>
-                <button type="submit" class="btn-forest" style="justify-content: center;">Send Message to Tré &rarr;</button>
-            </form>
-        </div>
-    </section>
 
-    <footer>
-        <div class="footer-links">
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                </svg>
-                Instagram (@folkesforfolks)
-            </a>
-            <span>|</span>
-            <a href="https://google.com" target="_blank" rel="noopener noreferrer">
-                Google Reviews (116 &starf;)
-            </a>
-        </div>
-        <div>&copy; The Folkes Team | Coldwell Banker The Real Estate Centre, Brokerage</div>
-    </footer>
-
-    <!-- ================= MODAL 1: CANADIAN MORTGAGE CALCULATOR ================= -->
-    <div class="modal-overlay" id="mortgageModal">
-        <div class="modal-box">
-            <button class="modal-close" onclick="closeModal('mortgageModal')">&times;</button>
-            <h3>Mortgage Calculator</h3>
-            <p class="modal-desc">Calculated using Canadian semi-annual compounding rules.</p>
-
-            <div class="calc-group">
-                <label>Home Price ($ CAD)</label>
-                <input type="number" id="mcPrice" value="950000" step="10000" oninput="calcMortgage()">
-            </div>
-
-            <div class="calc-row-2">
-                <div class="calc-group">
-                    <label>Down Payment ($ CAD)</label>
-                    <input type="number" id="mcDown" value="190000" step="5000" oninput="calcMortgage()">
-                </div>
-                <div class="calc-group">
-                    <label>Interest Rate (%)</label>
-                    <input type="number" id="mcRate" value="4.29" step="0.05" oninput="calcMortgage()">
+                <div class="guide-card">
+                    <span class="step-badge">Pre-Listing Preparation</span>
+                    <h4>Eliminating Buyer Surprises Before Launch</h4>
+                    <p>Before your property hits MLS, our Listing Coordinator ensures every detail is ready so buyers can submit clean, confident offers:</p>
+                    <ul>
+                        <li><strong>For Freehold Homes:</strong> Ordering a pre-listing home inspection so buyers have full transparency on your home's systems.</li>
+                        <li><strong>For Condos:</strong> Ordering an up-to-date Status Certificate prior to listing to remove financing and legal delays.</li>
+                    </ul>
                 </div>
             </div>
 
-            <div class="calc-row-2">
-                <div class="calc-group">
-                    <label>Amortization</label>
-                    <select id="mcAmort" onchange="calcMortgage()">
-                        <option value="25" selected>25 Years</option>
-                        <option value="30">30 Years</option>
-                        <option value="20">20 Years</option>
-                        <option value="15">15 Years</option>
-                    </select>
-                </div>
-                <div class="calc-group">
-                    <label>Payment Frequency</label>
-                    <select id="mcFreq" onchange="calcMortgage()">
-                        <option value="12" selected>Monthly</option>
-                        <option value="26">Bi-Weekly</option>
-                        <option value="52">Weekly</option>
-                    </select>
+            <!-- 3-Step Staging Process -->
+            <div class="guide-card" style="margin-bottom: 24px;">
+                <span class="step-badge">Presentation &amp; Staging</span>
+                <h4>Why We Stage &amp; Our 3-Step Process</h4>
+                <p>Staging helps your property stand out among thousands of listings, helps buyers visualize the space objectively, shortens Days on Market, and maximizes your sale price.</p>
+                <div class="guide-grid-3" style="margin-top: 18px; margin-bottom: 0;">
+                    <div style="background: #f4f1ea; padding: 18px; border-radius: 8px;">
+                        <strong>01. Home Staging Consultation</strong>
+                        <p style="margin-top: 6px; font-size: 13.5px;">Walkthrough with Tré and our professional stager to customize a room-by-room plan.</p>
+                    </div>
+                    <div style="background: #f4f1ea; padding: 18px; border-radius: 8px;">
+                        <strong>02. De-Cluttering, Packing &amp; Storing</strong>
+                        <p style="margin-top: 6px; font-size: 13.5px;">Streamlining furniture and personal items so rooms feel bright, spacious, and inviting.</p>
+                    </div>
+                    <div style="background: #f4f1ea; padding: 18px; border-radius: 8px;">
+                        <strong>03. The Staging &amp; Media Day</strong>
+                        <p style="margin-top: 6px; font-size: 13.5px;">Curated furnishings installed, followed by magazine-quality photography and video production.</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="calc-result-panel">
-                <div style="font-size: 13px; text-transform: uppercase; letter-spacing: 1px;">Estimated Payment</div>
-                <div class="calc-result-main" id="mcResult">$4,118 / mo</div>
-                <div class="calc-result-sub" id="mcBreakdown">
-                    Down Payment: 20.0% | CMHC Insurance: $0 | Total Mortgage: $760,000
+            <!-- Transparent Selling Packages -->
+            <div class="guide-grid-2">
+                <div class="package-card">
+                    <div>
+                        <span class="step-badge">Package 01</span>
+                        <h4 class="serif" style="font-size: 24px; color: var(--forest-dark);">Smart Marketing</h4>
+                        <div class="package-price">2.5% + HST</div>
+                        <div class="package-sub">Plus Co-Operating Brokerage Commission</div>
+                        <ul style="margin-top: 18px; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; color: var(--text-muted); font-size: 14.5px;">
+                            <li>Pre-Listing Preparation &amp; Strategy</li>
+                            <li>Dedicated Listing Coordinator</li>
+                            <li>Targeted Digital &amp; Social Media Marketing</li>
+                            <li>Professional Architectural Photography</li>
+                            <li>Professional Marketing Video Tour</li>
+                            <li>Custom Feature Sheets &amp; Flyers</li>
+                            <li>Complimentary MoveSnap Moving Concierge</li>
+                        </ul>
+                    </div>
                 </div>
+
+                <div class="package-card featured">
+                    <div>
+                        <span class="step-badge">Package 02 • Most Popular</span>
+                        <h4 class="serif" style="font-size: 24px; color: var(--forest-dark);">Full Staging Package</h4>
+                        <div class="package-price">3.0% + HST</div>
+                        <div class="package-sub">Plus Co-Operating Brokerage Commission</div>
+                        <ul style="margin-top: 18px; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; color: var(--text-muted); font-size: 14.5px;">
+                            <li>Everything in Smart Marketing, <strong>PLUS:</strong></li>
+                            <li><strong>Full Home Staging</strong> (Consultation, Furniture &amp; Decor)</li>
+                            <li><strong>Cinematic Lifestyle Video</strong></li>
+                            <li>Maximum buyer appeal to command top-of-market offers</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 100% Cancellation Guarantee -->
+            <div class="guarantee-box">
+                <div>
+                    <h4>Our 100% Seller Cancellation Guarantee</h4>
+                    <p>Every Listing Agreement with Tré includes a <strong>100% cancellation clause at any time</strong>. If you are ever unhappy with our communication or marketing, you can cancel with zero penalty.</p>
+                </div>
+                <a href="#contact" class="btn-forest">Book a Listing Consultation &rarr;</a>
             </div>
         </div>
-    </div>
 
-    <!-- ================= MODAL 2: HOME AFFORDABILITY CALCULATOR ================= -->
-    <div class="modal-overlay" id="affordabilityModal">
-        <div class="modal-box">
-            <button class="modal-close" onclick="closeModal('affordabilityModal')">&times;</button>
-            <h3>Home Affordability</h3>
-            <p class="modal-desc">Estimate your maximum purchase budget based on Canadian GDS/TDS guidelines.</p>
-
-            <div class="calc-row-2">
-                <div class="calc-group">
-                    <label>Annual Household Income ($)</label>
-                    <input type="number" id="afIncome" value="180000" step="5000" oninput="calcAffordability()">
+        <!-- ==================== TAB 3: INVESTING & MARKET DATA ==================== -->
+        <div class="tab-panel" id="panel-invest">
+            <div class="guide-banner">
+                <div>
+                    <h3>Real Estate Investing &amp; Micro-Market Data</h3>
+                    <p>Whether you are acquiring a cash-flowing Toronto condo, a multi-unit freehold, or evaluating pre-construction opportunities across the GTA, Tré brings an analytical business approach to building long-term wealth.</p>
                 </div>
-                <div class="calc-group">
-                    <label>Available Down Payment ($)</label>
-                    <input type="number" id="afDown" value="150000" step="5000" oninput="calcAffordability()">
-                </div>
+                <a href="#contact" class="btn-cream">Discuss Investment Strategy &rarr;</a>
             </div>
 
-            <div class="calc-row-2">
-                <div class="calc-group">
-                    <label>Monthly Debt Payments ($)</label>
-                    <input type="number" id="afDebt" value="400" step="50" oninput="calcAffordability()">
+            <div class="guide-grid-3">
+                <div class="guide-card">
+                    <span class="step-badge">Data &amp; Analytics</span>
+                    <h4>Micro-Market Tracking</h4>
+                    <p>We break down daily GTA and neighbourhood-level absorption rates, rental yields, and price-per-square-foot trends across <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" style="color: var(--forest-dark); font-weight: 600;">@folkesforfolks</a> so you invest with numbers, not guesswork.</p>
                 </div>
-                <div class="calc-group">
-                    <label>Est. Property Tax &amp; Heating ($/mo)</label>
-                    <input type="number" id="afExpenses" value="550" step="25" oninput="calcAffordability()">
+
+                <div class="guide-card">
+                    <span class="step-badge">Acquisitions</span>
+                    <h4>Resale &amp; Pre-Construction</h4>
+                    <p>From evaluating builder floorplans and assignment clauses to sourcing value-add freehold properties with basement suite or garden suite potential, we model your ROI before you commit.</p>
                 </div>
-            </div>
 
-            <div class="calc-group">
-                <label>Qualifying / Stress-Test Rate (%)</label>
-                <input type="number" id="afRate" value="6.29" step="0.1" oninput="calcAffordability()">
-            </div>
-
-            <div class="calc-result-panel">
-                <div style="font-size: 13px; text-transform: uppercase; letter-spacing: 1px;">Estimated Max Purchase Price</div>
-                <div class="calc-result-main" id="afResult">$865,000</div>
-                <div class="calc-result-sub" id="afBreakdown">
-                    Max Mortgage: $715,000 + Down Payment: $150,000 (25-yr amortization)
+                <div class="guide-card">
+                    <span class="step-badge">Portfolio Growth</span>
+                    <h4>Building Property &amp; Equity</h4>
+                    <p>Strategic refinancing, equity deployment, and long-term hold vs. sell reviews designed to help first-time and seasoned investors scale sustainably in Ontario.</p>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- ================= MODAL 3: ONTARIO & TORONTO LAND TRANSFER TAX ================= -->
-    <div class="modal-overlay" id="lttModal">
-        <div class="modal-box">
-            <button class="modal-close" onclick="closeModal('lttModal')">&times;</button>
-            <h3>Land Transfer Tax Calculator</h3>
-            <p class="modal-desc">Includes Ontario Provincial LTT, Municipal Toronto MLTT, and First-Time Buyer Rebates.</p>
-
-            <div class="calc-group">
-                <label>Purchase Price ($ CAD)</label>
-                <input type="number" id="lttPrice" value="950000" step="10000" oninput="calcLTT()">
-            </div>
-
-            <div class="checkbox-row">
-                <input type="checkbox" id="lttToronto" checked onchange="calcLTT()">
-                <label for="lttToronto">Property is located inside the City of Toronto (416)</label>
-            </div>
-
-            <div class="checkbox-row">
-                <input type="checkbox" id="lttFTHB" onchange="calcLTT()">
-                <label for="lttFTHB">I am a First-Time Home Buyer</label>
-            </div>
-
-            <div class="calc-result-panel">
-                <div style="font-size: 13px; text-transform: uppercase; letter-spacing: 1px;">Total Land Transfer Tax</div>
-                <div class="calc-result-main" id="lttResult">$30,950</div>
-                <div class="calc-result-sub" id="lttBreakdown">
-                    Ontario LTT: $15,475 | Toronto MLTT: $15,475 | Rebates: $0
+        <!-- ==================== TAB 4: LEASING & HOME CARE ==================== -->
+        <div class="tab-panel" id="panel-lease">
+            <div class="guide-banner">
+                <div>
+                    <h3>Leasing &amp; Full-Service Home Care</h3>
+                    <p>Whether you are a landlord protecting your investment property or a tenant relocating to Toronto, we streamline every step of the rental process.</p>
                 </div>
+                <a href="#contact" class="btn-cream">Get Leasing Support &rarr;</a>
             </div>
-        </div>
-    </div>
 
-    <!-- ================= JAVASCRIPT FOR REVIEWS & CALCULATORS ================= -->
-    <script>
-        // 1. Google Reviews Carousel
-        const reviews = [
-            {
-                text: "“I had an excellent experience working with Tre! From start to finish, he was professional, knowledgeable, understood what I was looking for and always had my best interests at heart which made the entire process smooth and stress-free. I highly recommend to anyone looking to buy or sell!”",
-                author: "— Verified Google Review (1 of 3 Featured)"
-            },
-            {
-                text: "“I was a first time home buyer, unsure of how to navigate through the process. I decided to choose Tre as my agent because he had a great reputation and a great personality. I was feeling nervous but Tre guided me through from the beginning to closing. He provided me with constant feedback, he didn't just let me buy a place he helped me pick the one that was best for me. Tre educated me on certain processes and even when I felt stress he took it on himself to remove the stress and deal with it himself. I'm very grateful that Tre was my agent and I would recommend him to all my friends.”",
-                author: "— Verified First-Time Buyer Google Review (2 of 3 Featured)"
-            },
-            {
-                text: "“The Folkes Team was incredible to work with and were very easy going and transparent with the entire process. They explained everything in detail and in a way that my family and I could fully understand. What I liked the most was their commitment to getting as many showings as possible, which they fulfilled, and that they were always accessible by text or call for any questions at any time. Tre and his team were able to achieve our target sale price and did the same great work landing us a great deal on purchasing a new home.”",
-                author: "— Verified Buyer & Seller Google Review (3 of 3 Featured)"
-            }
-        ];
-
-        let currentReview = 0;
-
-        function setReview(index) {
-            currentReview = index;
-            document.getElementById('reviewText').textContent = reviews[index].text;
-            document.getElementById('reviewAuthor').textContent = reviews[index].author;
-            const dots = document.querySelectorAll('.review-dot');
-            dots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === index);
-            });
-        }
-
-        setInterval(() => {
-            setReview((currentReview + 1) % reviews.length);
-        }, 8500);
-
-        // 2. Modal Controls
-        function openModal(id) {
-            document.getElementById(id).classList.add('open');
-            if (id === 'mortgageModal') calcMortgage();
-            if (id === 'affordabilityModal') calcAffordability();
-            if (id === 'lttModal') calcLTT();
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).classList.remove('open');
-        }
-
-        window.addEventListener('click', (e) => {
-            if (e.target.classList.contains('modal-overlay')) {
-                e.target.classList.remove('open');
-            }
-        });
-
-        // 3. Canadian Mortgage Calculator (Semi-Annual Compounding)
-        function calcMortgage() {
-            const price = Math.max(0, parseFloat(document.getElementById('mcPrice').value) || 0);
-            const down = Math.min(price, Math.max(0, parseFloat(document.getElementById('mcDown').value) || 0));
-            const annualRate = Math.max(0.01, parseFloat(document.getElementById('mcRate').value) || 0) / 100;
-            const years = parseInt(document.getElementById('mcAmort').value);
-            const freq = parseInt(document.getElementById('mcFreq').value);
-
-            const baseLoan = price - down;
-            const downPct = price > 0 ? (down / price) * 100 : 0;
-
-            // CMHC Default Insurance calculation for < 20% down (under $1.5M)
-            let cmhcRate = 0;
-            if (baseLoan > 0 && downPct < 20 && price < 1500000) {
-                if (downPct >= 15) cmhcRate = 0.028;
-                else if (downPct >= 10) cmhcRate = 0.031;
-                else cmhcRate = 0.04;
-            }
-            const cmhcFee = Math.round(baseLoan * cmhcRate);
-            const totalLoan = baseLoan + cmhcFee;
-
-            // Canadian semi-annual compounding effective rate per payment period
-            const effectiveAnnual = Math.pow(1 + annualRate / 2, 2) - 1;
-            const periodicRate = Math.pow(1 + effectiveAnnual, 1 / freq) - 1;
-            const totalPayments = years * freq;
-
-            const payment = totalLoan > 0
-                ? (totalLoan * periodicRate) / (1 - Math.pow(1 + periodicRate, -totalPayments))
-                : 0;
-
-            const freqLabel = freq === 12 ? '/ mo' : (freq === 26 ? '/ bi-wk' : '/ wk');
-            document.getElementById('mcResult').textContent = '$' + Math.round(payment).toLocaleString() + ' ' + freqLabel;
-            document.getElementById('mcBreakdown').textContent =
-                `Down Payment: ${downPct.toFixed(1)}% | CMHC Insurance: $${cmhcFee.toLocaleString()} | Total Mortgage: $${Math.round(totalLoan).toLocaleString()}`;
-        }
-
-        // 4. Home Affordability Calculator
-        function calcAffordability() {
-            const income = Math.max(0, parseFloat(document.getElementById('afIncome').value) || 0);
-            const down = Math.max(0, parseFloat(document.getElementById('afDown').value) || 0);
-            const debt = Math.max(0, parseFloat(document.getElementById('afDebt').value) || 0);
-            const expenses = Math.max(0, parseFloat(document.getElementById('afExpenses').value) || 0);
-            const rate = Math.max(0.1, parseFloat(document.getElementById('afRate').value) || 0) / 100;
-
-            const monthlyIncome = income / 12;
-            // Standard 39% GDS / 44% TDS limits
-            const maxHousingGDS = (monthlyIncome * 0.39) - expenses;
-            const maxHousingTDS = (monthlyIncome * 0.44) - expenses - debt;
-            const maxMonthlyMortgage = Math.max(0, Math.min(maxHousingGDS, maxHousingTDS));
-
-            const effectiveAnnual = Math.pow(1 + rate / 2, 2) - 1;
-            const monthlyRate = Math.pow(1 + effectiveAnnual, 1 / 12) - 1;
-            const n = 25 * 12;
-
-            const maxMortgage = maxMonthlyMortgage * ((1 - Math.pow(1 + monthlyRate, -n)) / monthlyRate);
-            const maxPrice = maxMortgage + down;
-
-            document.getElementById('afResult').textContent = '$' + Math.round(maxPrice).toLocaleString();
-            document.getElementById('afBreakdown').textContent =
-                `Max Mortgage: $${Math.round(maxMortgage).toLocaleString()} + Down Payment: $${Math.round(down).toLocaleString()} (25-yr amortization)`;
-        }
-
-        // 5. Ontario & Toronto Land Transfer Tax Calculator
-        function calcOntarioBracketTax(price) {
-            let tax = 0;
-            if (price > 0) tax += Math.min(price, 55000) * 0.005;
-            if (price > 55000) tax += (Math.min(price, 250000) - 55000) * 0.01;
-            if (price > 250000) tax += (Math.min(price, 400000) - 250000) * 0.015;
-            if (price > 400000) tax += (Math.min(price, 2000000) - 400000) * 0.02;
-            if (price > 2000000) tax += (price - 2000000) * 0.025;
-            return tax;
-        }
-
-        function calcTorontoBracketTax(price) {
-            let tax = calcOntarioBracketTax(price);
-            // Toronto luxury tiers above $3M
-            if (price > 3000000) {
-                tax -= (price - 3000000) * 0.025;
-                if (price > 3000000) tax += (Math.min(price, 4000000) - 3000000) * 0.035;
-                if (price > 4000000) tax += (Math.min(price, 5000000) - 4000000) * 0.045;
-                if (price > 5000000) tax += (Math.min(price, 10000000) - 5000000) * 0.055;
-                if (price > 10000000) tax += (Math.min(price, 20000000) - 10000000) * 0.065;
-                if (price > 20000000) tax += (price - 20000000) * 0.075;
-            }
-            return tax;
-        }
-
-        function calcLTT() {
-            const price = Math.max(0, parseFloat(document.getElementById('lttPrice').value) || 0);
-            const inToronto = document.getElementById('lttToronto').checked;
-            const isFTHB = document.getElementById('lttFTHB').checked;
-
-            let onTax = calcOntarioBracketTax(price);
-            let toTax = inToronto ? calcTorontoBracketTax(price) : 0;
-
-            let rebate = 0;
-            if (isFTHB) {
-                const onRebate = Math.min(onTax, 4000);
-                onTax -= onRebate;
-                rebate += onRebate;
-
-                if (inToronto) {
-                    const toRebate = Math.min(toTax, 4475);
-                    toTax -= toRebate;
-                    rebate += toRebate;
-                }
-            }
-
-            const total = Math.round(onTax + toTax);
-            document.getElementById('lttResult').textContent = '$' + total.toLocaleString();
-            document.getElementById('lttBreakdown').textContent =
-                `Ontario LTT: $${Math.round(onTax).toLocaleString()} | Toronto MLTT: $${Math.round(toTax).toLocaleString()} | FTHB Rebate Saved: $${Math.round(rebate).toLocaleString()}`;
-        }
-    </script>
-</body>
-</html>
+            <div class="guide-grid-2">
+                <div class="guide-card">
+                    <span class="step-badge">For Landlords</span>
+                    <h4>Tenant Screening &amp; Marketing</h4>
+                    <ul>
